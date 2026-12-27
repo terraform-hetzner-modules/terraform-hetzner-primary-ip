@@ -18,6 +18,7 @@ module "primary_ips" {
 
 The address remains independently allocated. Pass `module.primary_ips.ids.web` to a server
 configuration in the same location when creating it.
+Changing `type` or `location` replaces the Primary IP, so its address changes.
 
 ## Examples
 
@@ -44,13 +45,11 @@ when creating the server. See [Hetzner's server creation guide](https://docs.het
 To assign directly to an existing server, supply `assignee_id` instead of `location`.
 `assignee_type` defaults to `server` when an assignee ID is supplied. Server IDs may be computed;
 only the IP map keys need to be known at plan time. The provider requires exactly one of `location`
-or `assignee_id`. Avoid managing the same association through both an inline assignee and a server's
-public network configuration.
+or `assignee_id`. Choose [one owner for the association](docs/ARCHITECTURE.md#assignment-ownership).
 
 `auto_delete` defaults to false so that deleting a server does not also delete an independently managed
 IP. You can enable it per IP, but this allows the server's deletion to remove the IP outside its Terraform
-resource lifecycle. Changing IP type or location replaces the IP.
-The obsolete `datacenter` input is intentionally excluded; use `location`.
+resource lifecycle.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -94,8 +93,9 @@ The obsolete `datacenter` input is intentionally excluded; use `location`.
 ## Contributing
 
 See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines, and
-[UPGRADING.md](docs/UPGRADING.md) for compatibility and live acceptance checks. The generated
-[schema report](docs/SCHEMA.md) documents provider coverage and intentional omissions.
+[UPGRADING.md](docs/UPGRADING.md) for compatibility and live acceptance checks.
+The [architecture guide](docs/ARCHITECTURE.md) explains resource ownership and omissions.
+The [generated schema report](docs/SCHEMA.md) lists the provider fields.
 
 ## Authors
 

@@ -39,8 +39,7 @@ Regenerate README inputs/outputs with `terraform-docs -c .github/linters/.terraf
 
 ## Primary IP lifecycle
 
-The resource map exports supported attributes, excluding the obsolete `datacenter` field. All supported resource inputs are exposed; the deprecated
-`datacenter` input is omitted because hcloud 1.70 rejects it. Use `location` instead.
+Use `location` when migrating from `datacenter`.
 `auto_delete` defaults to false and `delete_protection` to true. The caller can override both per IP.
 A configured assignee ID defaults its assignee type to `server`; otherwise the type remains caller-specified
 or null. The provider enforces location/assignee exclusivity. Coordinate changes to existing server IPs
